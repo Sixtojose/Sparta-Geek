@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EspartaGeek</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#101010;color:white;padding-bottom:85px}header{background:#181818;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #333}.logo{font-size:22px;font-weight:bold;color:#e63939}.logo span{color:white}.header-right{display:flex;align-items:center;gap:10px}.admin-btn{background:#292929;color:white;border:1px solid #444;padding:10px 12px;border-radius:8px;cursor:pointer}.profile{width:42px;height:42px;border-radius:50%;background:#333;border:2px solid #e63939;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px}.profile img{width:100%;height:100%;object-fit:cover}.banner{text-align:center;padding:55px 15px;background:linear-gradient(135deg,#380909,#111)}.banner h1{font-size:32px;margin-bottom:12px}.banner span{color:#e63939}.banner p{color:#ccc;margin-bottom:20px}.banner button{background:#e63939;color:white;border:none;padding:13px 24px;border-radius:8px;font-weight:bold;cursor:pointer}.container{padding:25px 15px}.container h2{margin-bottom:20px}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}.product{background:#1c1c1c;border:1px solid #333;border-radius:12px;overflow:hidden;padding-bottom:15px}.product img{width:100%;height:170px;object-fit:cover}.product h3{padding:12px;font-size:16px}.product p{color:#e63939;font-size:19px;font-weight:bold;padding:0 12px 12px}.product button{margin:0 12px;width:calc(100% - 24px);padding:11px;background:#e63939;color:white;border:none;border-radius:7px;cursor:pointer}.cart{background:#1c1c1c;padding:20px;border-radius:12px;margin-top:30px}.cart-item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #333;align-items:center}.cart-item button{background:#333;color:white;border:none;padding:5px 8px;border-radius:5px}.total{color:#e63939;font-size:22px;margin:20px 0}.checkout{width:100%;padding:14px;background:#25d366;color:white;border:none;border-radius:8px;font-weight:bold} .bottom-menu{position:fixed;bottom:0;left:0;width:100%;height:68px;background:#181818;border-top:1px solid #333;display:flex;justify-content:space-around;align-items:center;z-index:100}.bottom-menu button{background:transparent;border:none;color:#aaa;font-size:25px;width:25%;height:100%;cursor:pointer}.bottom-menu button.active{color:#e63939}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;overflow-y:auto;padding:20px}.modal-content{background:#1c1c1c;border:1px solid #444;border-radius:15px;padding:20px;max-width:500px;margin:30px auto}.modal-content h2{margin-bottom:20px;color:#e63939}.modal-content input{width:100%;padding:12px;margin:8px 0;background:#101010;color:white;border:1px solid #444;border-radius:8px}.modal-content button{padding:12px;margin:5px 0;border:none;border-radius:8px;cursor:pointer}.primary{width:100%;background:#e63939;color:white;font-weight:bold}.secondary{background:#333;color:white}.admin-product{background:#292929;padding:12px;margin:10px 0;border-radius:8px}.admin-product button{margin-right:5px}footer{text-align:center;padding:25px;color:#888}@media(max-width:500px){.banner h1{font-size:27px}}
+</style>
+<meta name="theme-color" content="#101010">
+<meta name="description" content="EspartaGeek — animes, mangás, games e colecionáveis.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+</head>
+<body>
+<header>
+  <div class="logo">ESPARTA<span>GEEK</span></div>
+  <div class="header-right">
+    <button class="admin-btn" onclick="abrirAdmin()">⚙ Admin</button>
+    <label class="profile" title="Foto de perfil">
+      <img id="profileImage" style="display:none" alt="Foto de perfil">
+      <span id="profileIcon">👤</span>
+      <input type="file" accept="image/*" onchange="mudarPerfil(event)" hidden>
+    </label>
+  </div>
+</header>
+<section class="banner" id="inicio"><h1>Bem-vindo à <span>EspartaGeek</span></h1><p>Seu universo geek começa aqui!</p><button onclick="irProdutos()">Explorar loja</button></section>
+<main class="container" id="loja"><h2>🔥 Produtos em destaque</h2><div class="products" id="products"></div>
+<section class="cart" id="carrinho"><h2>🛒</h2><div id="cartItems">Seu carrinho está vazio.</div><div style="margin-top:18px;color:#ccc;line-height:1.8">Subtotal: R$ <span id="subtotal">0,00</span><br>Frete: R$ <span id="frete">12,00</span></div><div class="total">Total: R$ <span id="total">0,00</span></div><button class="checkout" onclick="finalizarPedido()">Finalizar pelo WhatsApp</button></section>
+</main>
+<footer>© 2026 EspartaGeek</footer>
+<nav class="bottom-menu"><button class="active" onclick="irInicio()" aria-label="Início">⌂</button><button onclick="irProdutos()" aria-label="Pesquisar">⌕</button><button onclick="irCarrinho()" aria-label="Carrinho">🛒</button><button onclick="irPerfil()" aria-label="Perfil">👤</button></nav>
+<div class="modal" id="adminModal"><div class="modal-content">
+<div id="loginArea"><h2>🔐 Administração</h2><input type="password" id="adminPassword" placeholder="Senha de administrador"><button class="primary" onclick="loginAdmin()">Entrar</button><button class="secondary" onclick="fecharAdmin()">Fechar</button></div>
+<div id="adminArea" style="display:none"><h2>⚙ Painel Admin</h2><h3>Adicionar produto</h3><input id="newName" placeholder="Nome do produto"><input id="newPrice" type="number" step="0.01" placeholder="Preço"><input id="newImage" placeholder="Link da foto"><button class="primary" onclick="adicionarProduto()">+ Adicionar produto</button><h3 style="margin-top:25px">Produtos da loja</h3><div id="adminProducts"></div><h3 style="margin-top:25px">Configurações</h3><input id="whatsapp" placeholder="WhatsApp da loja"><button class="primary" onclick="salvarWhatsApp()">Salvar WhatsApp</button><button class="secondary" onclick="logoutAdmin()">Sair do Admin</button><button class="secondary" onclick="fecharAdmin()">Fechar painel</button></div>
+</div></div>
+<script>
+const SENHA_ADMIN="Esparta2026";
+let produtos=JSON.parse(localStorage.getItem("espartageek_produtos"))||[
+{id:1,nome:"Camiseta Geek",preco:79.99,imagem:"https://placehold.co/400x300/222222/ffffff?text=Camiseta"},
+{id:2,nome:"Caneca Geek",preco:39.99,imagem:"https://placehold.co/400x300/222222/ffffff?text=Caneca"},
+{id:3,nome:"Acessório Geek",preco:24.99,imagem:"https://placehold.co/400x300/222222/ffffff?text=Acessorio"},
+{id:4,nome:"Colecionável",preco:59.99,imagem:"https://placehold.co/400x300/222222/ffffff?text=Colecionavel"}];
+let carrinho=[];let telefone=localStorage.getItem("espartageek_whatsapp")||"5595999999999";
+function salvarProdutos(){localStorage.setItem("espartageek_produtos",JSON.stringify(produtos))}
+function dinheiro(v){return v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function carregarProdutos(){document.getElementById("products").innerHTML=produtos.map(p=>`<div class="product"><img src="${p.imagem}" alt="${p.nome}" onerror="this.src='https://placehold.co/400x300/222222/ffffff?text=EspartaGeek'"><h3>${p.nome}</h3><p>R$ ${dinheiro(p.preco)}</p><button onclick="adicionarCarrinho(${p.id})">Adicionar</button></div>`).join("")}
+function adicionarCarrinho(id){const p=produtos.find(x=>x.id===id);if(!p)return;const item=carrinho.find(x=>x.id===id);if(item)item.quantidade++;else carrinho.push({...p,quantidade:1});atualizarCarrinho()}
+function removerCarrinho(id){carrinho=carrinho.filter(p=>p.id!==id);atualizarCarrinho()}
+function atualizarCarrinho(){const lista=document.getElementById("cartItems");lista.innerHTML=carrinho.length?carrinho.map(p=>`<div class="cart-item"><span>${p.nome} x${p.quantidade}</span><span>R$ ${dinheiro(p.preco*p.quantidade)}</span><button onclick="removerCarrinho(${p.id})">×</button></div>`).join(""):"Seu carrinho está vazio.";const subtotal=carrinho.reduce((s,p)=>s+p.preco*p.quantidade,0);const frete=carrinho.length?12:0;const total=subtotal+frete;document.getElementById("subtotal").textContent=dinheiro(subtotal);document.getElementById("frete").textContent=dinheiro(frete);document.getElementById("total").textContent=dinheiro(total)}
+function finalizarPedido(){if(!carrinho.length){alert("Seu carrinho está vazio!");return}let msg="Olá! Quero comprar na EspartaGeek:\n\n";carrinho.forEach(p=>msg+=`${p.nome} x${p.quantidade} - R$ ${dinheiro(p.preco*p.quantidade)}\n`);const subtotal=carrinho.reduce((s,p)=>s+p.preco*p.quantidade,0);const frete=12;const total=subtotal+frete;msg+=`\nSubtotal: R$ ${dinheiro(subtotal)}\nFrete: R$ ${dinheiro(frete)}\nTotal com frete: R$ ${dinheiro(total)}`;window.open("https://wa.me/"+telefone+"?text="+encodeURIComponent(msg),"_blank")}
+function abrirAdmin(){document.getElementById("adminModal").style.display="block"}function fecharAdmin(){document.getElementById("adminModal").style.display="none"}
+function loginAdmin(){if(document.getElementById("adminPassword").value===SENHA_ADMIN){document.getElementById("loginArea").style.display="none";document.getElementById("adminArea").style.display="block";document.getElementById("whatsapp").value=telefone;carregarAdmin()}else alert("Senha incorreta!")}
+function logoutAdmin(){document.getElementById("loginArea").style.display="block";document.getElementById("adminArea").style.display="none";document.getElementById("adminPassword").value=""}
+function carregarAdmin(){document.getElementById("adminProducts").innerHTML=produtos.map(p=>`<div class="admin-product"><strong>${p.nome}</strong><p>R$ ${dinheiro(p.preco)}</p><button class="secondary" onclick="editarProduto(${p.id})">✏️</button><button class="secondary" onclick="excluirProduto(${p.id})">🗑️</button></div>`).join("")}
+function adicionarProduto(){const nome=document.getElementById("newName").value.trim(),preco=Number(document.getElementById("newPrice").value),imagem=document.getElementById("newImage").value.trim();if(!nome||!preco||preco<=0){alert("Preencha o nome e o preço corretamente.");return}produtos.push({id:Date.now(),nome,preco,imagem:imagem||"https://placehold.co/400x300/222222/ffffff?text=Produto"});salvarProdutos();carregarProdutos();carregarAdmin();document.getElementById("newName").value="";document.getElementById("newPrice").value="";document.getElementById("newImage").value=""}
+function editarProduto(id){const p=produtos.find(x=>x.id===id);const nome=prompt("Nome do produto:",p.nome);if(nome===null)return;const preco=prompt("Preço:",p.preco);if(preco===null)return;const imagem=prompt("Link da foto:",p.imagem);if(imagem===null)return;if(!nome.trim()||Number(preco)<=0){alert("Dados inválidos.");return}p.nome=nome.trim();p.preco=Number(preco);p.imagem=imagem.trim();salvarProdutos();carregarProdutos();carregarAdmin()}
+function excluirProduto(id){if(!confirm("Deseja excluir este produto?"))return;produtos=produtos.filter(p=>p.id!==id);salvarProdutos();carregarProdutos();carregarAdmin()}
+function salvarWhatsApp(){const n=document.getElementById("whatsapp").value.replace(/\D/g,"");if(n.length<12){alert("Digite o WhatsApp com código do país e DDD.");return}telefone=n;localStorage.setItem("espartageek_whatsapp",telefone);alert("WhatsApp atualizado!")}
+function mudarPerfil(event){const arquivo=event.target.files[0];if(!arquivo)return;const leitor=new FileReader();leitor.onload=e=>{document.getElementById("profileImage").src=e.target.result;document.getElementById("profileImage").style.display="block";document.getElementById("profileIcon").style.display="none";localStorage.setItem("espartageek_perfil",e.target.result)};leitor.readAsDataURL(arquivo)}
+const foto=localStorage.getItem("espartageek_perfil");if(foto){document.getElementById("profileImage").src=foto;document.getElementById("profileImage").style.display="block";document.getElementById("profileIcon").style.display="none"}
+function irInicio(){document.getElementById("inicio").scrollIntoView({behavior:"smooth"})}function irProdutos(){document.getElementById("loja").scrollIntoView({behavior:"smooth"})}function irCarrinho(){document.getElementById("carrinho").scrollIntoView({behavior:"smooth"})}function irPerfil(){document.querySelector(".profile input").click()}
+carregarProdutos();atualizarCarrinho();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(err => console.warn("Service worker:", err));
+  });
+}
+</script>
+</body>
+</html>
